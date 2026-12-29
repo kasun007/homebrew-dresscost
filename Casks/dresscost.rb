@@ -19,6 +19,13 @@ cask "dresscost" do
 
   app "DressCost.app"
 
+  # DressCost is signed ad hoc, not with an Apple Developer ID, so macOS
+  # refuses to open a downloaded copy. Clear the "downloaded" flag brew sets.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DressCost.app"]
+  end
+
   zap trash: [
     "~/Library/Application Support/com.dresscost.desktop",
     "~/Library/Caches/com.dresscost.desktop",
@@ -28,9 +35,7 @@ cask "dresscost" do
   ]
 
   caveats <<~EOS
-    DressCost isn't signed with an Apple Developer ID yet, so the first time you open it
-    macOS will refuse. Open System Settings › Privacy & Security, click "Open Anyway"
-    next to DressCost, then open it again. You only need to do this once per version.
+    Installed the DressCost build for #{arch} Macs (DressCost-#{version}-#{arch}.dmg).
 
     Your data and backups are kept when you upgrade or uninstall. `--zap` deletes the
     data (not the backups in Documents/DressCost Backups): back up first.

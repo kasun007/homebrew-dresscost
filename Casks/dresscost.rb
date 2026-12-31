@@ -21,9 +21,8 @@ cask "dresscost" do
 
   # DressCost is signed ad hoc, not with an Apple Developer ID, so macOS
   # refuses to open a downloaded copy. Clear the "downloaded" flag brew sets.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DressCost.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/DressCost.app"]
   end
 
   zap trash: [

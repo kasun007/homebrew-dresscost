@@ -1,9 +1,9 @@
 cask "dresscost" do
   arch arm: "Apple-Silicon", intel: "Intel"
 
-  version "1.0.0"
-  sha256 arm:   "27a16af1af72431709058e0be264227703221e0fee8f30c5dd2d7389c24590e2",
-         intel: "29bc2964778bc5cea03121b46636e193084834eebaca30dbdf536823a66b101c"
+  version "1.1.0"
+  sha256 arm:   "13f90507ecec241c3692c0cc3ba9f327a3df072a48c7b408c1bfdad4cf949644",
+         intel: "2fa42c038885f322155fdbeb12feb925eb9e9607963940ffd441bd0c7a63e7e9"
 
   url "https://github.com/kasun007/DressCost/releases/download/v#{version}/DressCost-#{version}-#{arch}.dmg"
   name "DressCost"
